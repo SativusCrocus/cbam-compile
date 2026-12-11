@@ -1,0 +1,30 @@
+{
+  "schema": "o3ci_verified_summary_v1",
+  "reporting_year": 2026,
+  "installations": [
+    {
+      "supplier_name": "Demo VN Supplier A",
+      "o3ci_installation_id": "DEMO-O3CI-VN-001",
+      "works_name": "Demo VN Manufacturing Works",
+      "country_of_origin": "VN",
+      "cn_code_8": "73181595",
+      "actual_direct_see": 1.62,
+      "actual_indirect_see": 0.41,
+      "verifier_accreditation_id": "DEMO-VERIFIER-001",
+      "verification_opinion": "SATISFACTORY",
+      "standalone_finishing_lt_20mw": false
+    },
+    {
+      "supplier_name": "Demo AE Supplier C",
+      "o3ci_installation_id": "DEMO-O3CI-AE-002",
+      "works_name": "Demo AE Aluminium Works",
+      "country_of_origin": "AE",
+      "cn_code_8": "76011000",
+      "actual_direct_see": 1.84,
+      "actual_indirect_see": 3.95,
+      "verifier_accreditation_id": "DEMO-VERIFIER-002",
+      "verification_opinion": "SATISFACTORY",
+      "standalone_finishing_lt_20mw": false
+    }
+  ]
+}

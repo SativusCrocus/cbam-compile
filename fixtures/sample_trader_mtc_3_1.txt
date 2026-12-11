@@ -1,0 +1,25 @@
+DEMONSTRATION ONLY — NOT A VALID INSPECTION CERTIFICATE
+INSPECTION CERTIFICATE EN 10204 3.1 / EN 10168
+=============================================================
+A03 Certificate No. : DEMO-MTC-001
+Trader              : Demo VN Supplier A
+A01 Manufacturer    : Demo VN Manufacturing Works
+A02 Works Address   : Fictional Industrial Site, Viet Nam
+B01 Product         : Hex Socket Head Cap Screws DIN 912 M12x45 (CN 73181595)
+B02 Steel Grade     : 35CrMo4 / EN ISO 898-1 Class 10.9
+B07 Heat Number     : DEMO-HEAT-001
+Net Weight          : 32,500 kg
+
+CHEMICAL COMPOSITION (LADLE ANALYSIS - EN 10168)
+C71(C)  : 0.34%
+C72(Si) : 0.24%
+C73(Mn) : 0.72%
+C74(P)  : 0.014%
+C75(S)  : 0.009%
+C76(Cr) : 1.02%
+C77(Mo) : 0.21%
+C78(Ni) : 0.08%
+
+We hereby certify that the material described above has been manufactured, sampled,
+and tested in compliance with EN 10204 3.1.
+Quality Assurance Manager, Demo VN Manufacturing Works

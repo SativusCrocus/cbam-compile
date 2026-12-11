@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cbam-compile"
+version = "1.0.0"
+description = "Local-first EU CBAM Definitive Regime (2026+) Customs Reconciliation & Emissions Arbitrage Compiler"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+authors = [
+    {name = "Trade Compliance Systems Engineering"}
+]
+dependencies = [
+    "typer>=0.12.0",
+    "pydantic>=2.0.0",
+    "lxml>=5.0.0",
+    "pyyaml>=6.0",
+    "httpx>=0.23.0",
+    "rich>=13.0.0",
+    "pytest>=8.0.0",
+]
+
+[project.optional-dependencies]
+ocr = ["docling>=2.0.0"]
+llm = ["google-genai>=1.0.0"]
+all = ["docling>=2.0.0", "google-genai>=1.0.0"]
+
+[project.scripts]
+cbam-compile = "cbam_compile.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["cbam_compile*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

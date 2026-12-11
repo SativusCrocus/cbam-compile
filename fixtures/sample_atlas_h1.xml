@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ATLAS_E_DEC_IMP xmlns="urn:de:zoll:atlas:imp:h1:v1">
+  <Header>
+    <MRN>26DE000000009182D0</MRN>
+    <ImporterEORI>DEMO-EORI-000001</ImporterEORI>
+    <DatumAnnahme>2026-02-18</DatumAnnahme>
+    <YCode>Y137</YCode>
+  </Header>
+  <GoodsItems>
+    <Position>
+      <Positionsnummer>1</Positionsnummer>
+      <Warennummer>73181595</Warennummer>
+      <Eigenmasse>32500.000</Eigenmasse>
+      <Ursprungsland>VN</Ursprungsland>
+      <Verfahren>40</Verfahren>
+      <Lieferant>Demo VN Supplier A</Lieferant>
+      <YCode>Y137</YCode>
+    </Position>
+    <Position>
+      <Positionsnummer>2</Positionsnummer>
+      <Warennummer>72081000</Warennummer>
+      <Eigenmasse>45000.000</Eigenmasse>
+      <Ursprungsland>TR</Ursprungsland>
+      <Verfahren>71</Verfahren>
+      <Lieferant>Demo TR Supplier B</Lieferant>
+      <YCode>Y137</YCode>
+    </Position>
+    <Position>
+      <Positionsnummer>3</Positionsnummer>
+      <Warennummer>73181595</Warennummer>
+      <Eigenmasse>14200.000</Eigenmasse>
+      <Ursprungsland>VN</Ursprungsland>
+      <Verfahren>4051</Verfahren>
+      <Lieferant>Demo VN Supplier A</Lieferant>
+      <YCode>Y137</YCode>
+    </Position>
+  </GoodsItems>
+</ATLAS_E_DEC_IMP>
