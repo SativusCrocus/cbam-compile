@@ -39,6 +39,16 @@ The animation shows conceptual data flow, not a live execution trace. [Static ar
 | Provenance | `mtc_tracer.py` | ROI-gated mill test certificate extraction; optional OCR and explicit Gemini fallback |
 | Exports | `adapters/eu_cbam_annual_v1.py` | Annual XML, quarterly hedge CSV, hash-manifest audit archive |
 
+## Carbon Intelligence workspace
+
+The redesigned, dependency-free browser dashboard provides local CSV/XML intake, scenario comparison, supplier triage, treasury planning and illustrative exports. See the [frontend guide](web/README.md) for setup and limitations.
+
+```bash
+python -m http.server 8080 --bind 127.0.0.1 --directory web
+```
+
+Open `http://127.0.0.1:8080`. The browser model has separate, limited 13-code coverage and is not a certified filing system.
+
 ## Quickstart
 
 Python 3.11 or later; run from the repository root. The bundled sample inputs are for demonstration only.

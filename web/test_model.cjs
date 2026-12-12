@@ -1,0 +1,12 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const src=fs.readFileSync(require('node:path').join(__dirname,'app.js'),'utf8');
+const core=src.slice(0,src.indexOf("$('sampleBtn').addEventListener"));
+const ctx=vm.createContext({console,Intl});
+vm.runInContext(core+`\n globalThis.test={state,computePortfolio,parseCsv,sampleCSV,csvRows,normalize,ANNEX_I,SAMPLE_400T_ROWS};`,ctx);
+const {state,computePortfolio,parseCsv,sampleCSV,csvRows,normalize,ANNEX_I,SAMPLE_400T_ROWS}=ctx.test;
+state.rows=SAMPLE_400T_ROWS;state.demo=true;
+const d=computePortfolio();assert(Math.abs(d.cliffEligibleMass-400.2)<1e-8);assert.equal(d.specialProcMass,107);assert.equal(d.annexIIIMass,35);assert(d.totalDefault>0);assert.equal(Object.keys(ANNEX_I).length,13);
+state.year=2027;const next=computePortfolio();assert(Math.abs(next.cliffEligibleMass-435.2)<1e-8);assert(next.hedgeRows.every(r=>r.hedgeRatio===.5));
+state.hurdleMode='SOLO_VERIFICATION';assert(computePortfolio().totalNetRoi<=next.totalNetRoi);
+assert.equal(parseCsv(sampleCSV()).filter(Boolean).length,8);assert.equal(csvRows('a,b\n"x,y","a""b"')[1][0],'x,y');assert.equal(csvRows('a,b\n"x\ny",z')[1][0],'x\ny');assert.throws(()=>csvRows('a,b\n"broken'));assert.throws(()=>parseCsv('a,b\n1,2'));
+const header='eori,cn_code_8,country_of_origin,declaration_date,customs_procedure,net_mass_tonnes,supplier_name\n';const rows=parseCsv(header+'DEMO,73181595,VN,2026-02-01,40,2,"<img src=x>, supplier"\nDEMO,99999999,VN,2026-02-01,40,4,Other\nDEMO,73181595,VN,2026-02-31,40,2,Invalid\n');assert.equal(rows[0].supplier,'<img src=x>, supplier');assert.equal(rows[2],null);state.rows=rows.filter(Boolean);state.demo=false;assert.equal(computePortfolio().cliffEligibleMass,2);assert.equal(normalize({eori:'X',cn:'73181595',origin:'VN',date:'2026-01-01',proc:'40',mass:Infinity}),null);state.rows=[];assert.equal(computePortfolio().totalDefault,0);console.log('PASS: 2026/2027 scenario math, exclusions, verification hurdle, 13-code scope, CSV roundtrip/quoting, invalid dates/mass, unknown CN and empty input.');
