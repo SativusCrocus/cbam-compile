@@ -133,7 +133,12 @@ def _local_text(node: etree._Element, local_names: tuple[str, ...]) -> Optional[
 def parse_xml_declaration(path: Path) -> list[RawCustomsDeclarationLine]:
     """Parses German ATLAS XML, UCC H1 XML, or Spanish DUA XML declarations."""
     file_sha = compute_file_sha256(path)
-    tree = etree.parse(str(path))
+    parser = etree.XMLParser(
+        resolve_entities=False, load_dtd=False, no_network=True, huge_tree=False
+    )
+    tree = etree.parse(str(path), parser)
+    if tree.docinfo.doctype:
+        raise ValueError("Customs declarations must not contain a document type declaration")
     root = tree.getroot()
     root_local = etree.QName(root).localname.upper()
 

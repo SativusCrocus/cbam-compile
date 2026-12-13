@@ -58,7 +58,8 @@ git clone https://github.com/SativusCrocus/cbam-compile.git
 cd cbam-compile
 python -m venv .venv
 source .venv/bin/activate  # Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install -e .
+python -m pip install --require-hashes -r requirements.lock
+python -m pip install --no-deps -e .
 python -m pytest -q
 ```
 
@@ -97,6 +98,8 @@ Generated files stay in `.cbam_workspace/` by default (excluded from Git).
 | `cbam_annual_declaration_2026.xml` | Adapter-generated declaration XML; validate externally |
 | `treasury_q_hedge.csv` | Modelled quarterly certificate planning |
 | `cbam_audit_2026_<EORI>.zip` | Evidence archive with integrity hashes and retention metadata |
+
+The lockfile covers the base CLI; optional OCR and LLM integrations are not part of it. XML imports reject document type declarations and do not load external entities.
 
 Other commands: `cbam-compile trace-mtc --help` and `cbam-compile broker-watch --help`. Optional extras: `pip install -e '.[ocr]'` and `pip install -e '.[llm]'`. Explicit `--llm-fallback` may send certificate text to Gemini when configured; never enable it on confidential documents without authorization.
 
