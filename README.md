@@ -109,7 +109,7 @@ Other commands: `cbam-compile trace-mtc --help` and `cbam-compile broker-watch -
 - Unmatched CN codes are skipped by the ingest path; absence of a match is not evidence of legal exemption. Reconcile all skipped lines independently.
 - SHA-256 detects byte changes against a trusted digest; it does not prove authenticity, regulatory acceptance, or immutability. The database is not encrypted by default.
 - The XML adapter requires validation against the official applicable schema and registry requirements. The threshold and cost estimates require human review. Verification decisions are economic triage, not permission to disregard statutory duties.
-- CI exercises the included test suite and fixture CLI path, not comprehensive legal conformance. Dependencies use minimum versions rather than a reproducible lockfile.
+- CI exercises the included test suite and fixture CLI path, not comprehensive legal conformance. The base CLI uses a hash-checked runtime lock; optional provider dependencies are separate.
 
 ## Development and security
 
@@ -118,3 +118,14 @@ See [architecture](docs/architecture.md), [security policy](SECURITY.md) and [li
 ---
 
 Apache-2.0 · Local-first trade compliance engineering
+
+
+## Dependency maintenance
+
+Dependabot opens grouped weekly updates for the Python manifest and GitHub Actions. It does not maintain the custom `requirements.lock`. For Python dependency changes, regenerate and commit the lock before merging:
+
+```sh
+uv pip compile --universal --generate-hashes --no-annotate --upgrade pyproject.toml -o requirements.lock
+```
+
+The read-only Locked Dependency Audit checks every pinned base CLI dependency in `requirements.lock` on pull requests using public OSV advisories. Optional provider integrations are outside that lock. GitHub's native Dependency Review is not configured because its dependency graph endpoint is unavailable to the repository workflow. Updates are not auto-merged.
