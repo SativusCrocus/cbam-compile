@@ -27,6 +27,7 @@ from cbam_compile.customs_ingest import (
     CLIFF_ELIGIBLE_PROCEDURES,
     classify_declarant_status,
     parse_customs_file,
+    parse_xml_declaration,
     quarter_from_date,
 )
 from cbam_compile.math_engine import (
@@ -514,3 +515,10 @@ def test_multi_format_customs_ingest_fixtures(tmp_path: Path) -> None:
     assert len(dua_lines) == 1
     assert dua_lines[0].source_format == "SPANISH_DUA"
     assert dua_lines[0].net_mass_tonnes == pytest.approx(18.5)
+
+
+def test_customs_xml_requires_self_contained_document(tmp_path: Path) -> None:
+    declaration = tmp_path / "declaration.xml"
+    declaration.write_text("<!DOCTYPE Declaration><Declaration/>", encoding="utf-8")
+    with pytest.raises(ValueError, match="must not contain a document type declaration"):
+        parse_xml_declaration(declaration)
